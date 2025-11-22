@@ -1,0 +1,298 @@
+# 📖 Guía Paso a Paso - Inicializar Guardian Digital
+
+Esta guía te llevará paso a paso para poner en ejecución el proyecto Guardian Digital.
+
+---
+
+## ✅ Paso 1: Verificar Requisitos Previos
+
+Antes de comenzar, asegúrate de tener instalado:
+
+- **Python 3.8 o superior**
+  - Verificar: Abre una terminal y ejecuta `python --version` o `python3 --version`
+  - Si no lo tienes, descárgalo de: https://www.python.org/downloads/
+
+- **Node.js 16 o superior**
+  - Verificar: Ejecuta `node --version` o `npm --version`
+  - Si no lo tienes, descárgalo de: https://nodejs.org/
+
+---
+
+## 🔧 Paso 2: Configurar el Backend (FastAPI)
+
+### 2.1. Abrir Terminal en la Carpeta Backend
+
+1. Abre una terminal (PowerShell, CMD, o Terminal)
+2. Navega a la carpeta del proyecto:
+   ```bash
+   cd "D:\Github Repositories\Guardian-Digital-esver\backend"
+   ```
+
+### 2.2. Crear Entorno Virtual (Recomendado)
+
+**Windows:**
+```bash
+python -m venv venv
+```
+
+**Linux/Mac:**
+```bash
+python3 -m venv venv
+```
+
+### 2.3. Activar el Entorno Virtual
+
+**Windows (PowerShell):**
+```bash
+venv\Scripts\Activate.ps1
+```
+
+**Windows (CMD):**
+```bash
+venv\Scripts\activate.bat
+```
+
+**Linux/Mac:**
+```bash
+source venv/bin/activate
+```
+
+> 💡 **Nota**: Cuando el entorno virtual esté activado, verás `(venv)` al inicio de tu línea de comandos.
+
+### 2.4. Instalar Dependencias del Backend
+
+Con el entorno virtual activado, ejecuta:
+
+```bash
+pip install -r requirements.txt
+```
+
+Esto instalará:
+- FastAPI
+- Uvicorn
+- SQLModel
+- Pydantic
+
+### 2.5. Verificar Instalación
+
+Ejecuta:
+```bash
+python --version
+pip list
+```
+
+Deberías ver las dependencias instaladas.
+
+---
+
+## 🚀 Paso 3: Iniciar el Servidor Backend
+
+### 3.1. Ejecutar el Servidor
+
+Con el entorno virtual activado, ejecuta:
+
+```bash
+python main.py
+```
+
+**Alternativa**: También puedes usar el script de inicio:
+- Windows CMD: `start.bat`
+- PowerShell: `.\start.ps1`
+
+### 3.2. Verificar que el Backend Está Corriendo
+
+Deberías ver un mensaje similar a:
+```
+INFO:     Started server process
+INFO:     Waiting for application startup.
+✅ Base de datos inicializada correctamente
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000
+```
+
+### 3.3. Probar el Backend
+
+Abre tu navegador y visita:
+- **API Principal**: http://localhost:8000
+- **Documentación Swagger**: http://localhost:8000/docs
+- **Health Check**: http://localhost:8000/health
+
+> ⚠️ **IMPORTANTE**: **NO CIERRES ESTA TERMINAL**. El backend debe seguir corriendo.
+
+---
+
+## 🎨 Paso 4: Configurar el Frontend (React + Vite)
+
+### 4.1. Abrir una NUEVA Terminal
+
+1. Abre **otra terminal nueva** (mantén la del backend abierta)
+2. Navega a la carpeta frontend:
+   ```bash
+   cd "D:\Github Repositories\Guardian-Digital-esver\frontend"
+   ```
+
+### 4.2. Instalar Dependencias del Frontend
+
+Ejecuta:
+
+```bash
+npm install
+```
+
+Esto instalará:
+- React
+- Vite
+- Axios
+- TailwindCSS
+- Y todas las dependencias necesarias
+
+> ⏱️ **Tiempo estimado**: 1-3 minutos dependiendo de tu conexión a internet.
+
+### 4.3. Verificar Instalación
+
+Ejecuta:
+```bash
+npm list --depth=0
+```
+
+Deberías ver las dependencias instaladas.
+
+---
+
+## 🌐 Paso 5: Iniciar el Servidor Frontend
+
+### 5.1. Ejecutar el Servidor de Desarrollo
+
+En la terminal del frontend, ejecuta:
+
+```bash
+npm run dev
+```
+
+**Alternativa**: También puedes usar el script de inicio:
+- Windows CMD: `start.bat`
+- PowerShell: `.\start.ps1`
+
+### 5.2. Verificar que el Frontend Está Corriendo
+
+Deberías ver un mensaje similar a:
+```
+  VITE v5.0.8  ready in 500 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+```
+
+> ⚠️ **IMPORTANTE**: **NO CIERRES ESTA TERMINAL**. El frontend debe seguir corriendo.
+
+---
+
+## ✅ Paso 6: Verificar que Todo Funciona
+
+### 6.1. Abrir la Aplicación en el Navegador
+
+Abre tu navegador y visita:
+**http://localhost:5173**
+
+Deberías ver la interfaz de Guardian Digital con:
+- Header con el título "🛡️ Guardian Digital"
+- Pestañas de navegación: "Analizar Mensaje" y "Historial"
+- Un formulario para analizar mensajes
+
+### 6.2. Probar el Análisis
+
+1. En el campo de texto, ingresa un mensaje sospechoso, por ejemplo:
+   ```
+   Tu cuenta bancaria ha sido bloqueada por seguridad. 
+   Haz clic aquí para verificar tu identidad y desbloquear tu cuenta.
+   Es urgente, tienes 24 horas.
+   ```
+
+2. Haz clic en el botón **"Analizar Mensaje"**
+
+3. Deberías ver:
+   - Un resultado con la clasificación (PELIGROSO, SPAM o LEGÍTIMO)
+   - Puntuaciones de riesgo
+   - Palabras detectadas
+   - Fecha del análisis
+
+### 6.3. Ver el Historial
+
+1. Haz clic en la pestaña **"Historial"**
+2. Deberías ver todos los análisis realizados
+3. Puedes hacer clic en **"Actualizar"** para recargar la lista
+
+---
+
+## 🎯 Resumen de URLs
+
+| Servicio | URL | Descripción |
+|----------|-----|-------------|
+| **Frontend** | http://localhost:5173 | Interfaz de usuario |
+| **Backend API** | http://localhost:8000 | API REST |
+| **Swagger Docs** | http://localhost:8000/docs | Documentación interactiva |
+| **Health Check** | http://localhost:8000/health | Verificar estado del backend |
+
+---
+
+## 🛑 Cómo Detener los Servidores
+
+### Detener el Frontend:
+- En la terminal del frontend, presiona `Ctrl + C`
+
+### Detener el Backend:
+- En la terminal del backend, presiona `Ctrl + C`
+
+### Desactivar el Entorno Virtual (Backend):
+- Ejecuta: `deactivate`
+
+---
+
+## ❌ Solución de Problemas Comunes
+
+### Error: "python no se reconoce como comando"
+- **Solución**: Usa `python3` en lugar de `python`, o agrega Python al PATH del sistema.
+
+### Error: "npm no se reconoce como comando"
+- **Solución**: Instala Node.js desde https://nodejs.org/
+
+### Error: "puerto 8000 ya está en uso"
+- **Solución**: Cierra otros programas que usen el puerto 8000, o cambia el puerto en `backend/main.py`
+
+### Error: "puerto 5173 ya está en uso"
+- **Solución**: Vite usará automáticamente otro puerto (5174, 5175, etc.)
+
+### Error: "No se puede conectar al backend"
+- **Solución**: 
+  1. Verifica que el backend esté corriendo en http://localhost:8000
+  2. Verifica que no haya errores en la terminal del backend
+  3. Prueba abrir http://localhost:8000/docs en el navegador
+
+### Error: "ModuleNotFoundError" en Python
+- **Solución**: 
+  1. Asegúrate de que el entorno virtual esté activado
+  2. Ejecuta `pip install -r requirements.txt` nuevamente
+
+### Error: "Cannot find module" en Node.js
+- **Solución**: 
+  1. Elimina la carpeta `node_modules` y el archivo `package-lock.json`
+  2. Ejecuta `npm install` nuevamente
+
+---
+
+## 📝 Notas Importantes
+
+1. **Ambas terminales deben estar abiertas** mientras uses la aplicación
+2. **El backend debe iniciarse antes** que el frontend
+3. **La base de datos SQLite** se crea automáticamente en `backend/guardian_digital.db`
+4. **No es necesario reiniciar** los servidores después de hacer cambios (Vite y Uvicorn tienen hot-reload)
+
+---
+
+## 🎉 ¡Listo!
+
+Si llegaste hasta aquí y todo funciona, ¡felicidades! Ya tienes Guardian Digital corriendo.
+
+Para más información, consulta el archivo `README.md`.
+
